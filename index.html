@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conveyor Text</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#000;
+    overflow:hidden;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:20px;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+.belt{
+    width:100%;
+    overflow:hidden;
+    white-space:nowrap;
+    background:#111;
+    border-top:4px solid #444;
+    border-bottom:4px solid #444;
+    padding:12px 0;
+}
+
+.track{
+    display:inline-block;
+    animation:scroll 10s linear infinite;
+}
+
+.reverse .track{
+    animation-direction:reverse;
+    animation-duration:8s;
+}
+
+.fast .track{
+    animation-duration:6s;
+}
+
+.track span{
+    font-size:70px;
+    font-weight:bold;
+    color:#00ff66;
+    padding-right:80px;
+    text-shadow:0 0 15px #00ff66;
+}
+
+@keyframes scroll{
+    from{
+        transform:translateX(100%);
+    }
+    to{
+        transform:translateX(-100%);
+    }
+}
+
+.center{
+    position:absolute;
+    width:100%;
+    text-align:center;
+    font-size:90px;
+    color:white;
+    font-weight:bold;
+    text-shadow:0 0 25px cyan;
+}
+</style>
+
+</head>
+<body>
+
+<div class="belt">
+    <div class="track">
+        <span>YOU ARE GAY • YOU ARE GAY • YOU ARE GAY • YOU ARE GAY • YOU ARE GAY •</span>
+    </div>
+</div>
+
+<div class="belt reverse">
+    <div class="track">
+        <span>YOU ARE GAY • YOU ARE GAY • YOU ARE GAY • YOU ARE GAY • YOU ARE GAY •</span>
+    </div>
+</div>
+
+<div class="center">
+    YOU ARE GAY
+</div>
+
+<div class="belt fast">
+    <div class="track">
+        <span>YOU ARE GAY • YOU ARE GAY • YOU ARE GAY • YOU ARE GAY • YOU ARE GAY •</span>
+    </div>
+</div>
+
+<div class="belt reverse">
+    <div class="track">
+        <span>YOU ARE GAY • YOU ARE GAY • YOU ARE GAY • YOU ARE GAY • YOU ARE GAY •</span>
+    </div>
+</div>
+
+<audio id="music" loop>
+    <source src="background.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const music = document.getElementById("music");
+
+// Attempt autoplay
+music.play().catch(() => {
+    // Start on first click if autoplay is blocked
+    document.addEventListener("click", () => {
+        music.play();
+    }, { once: true });
+});
+</script>
+
+</body>
+</html>
